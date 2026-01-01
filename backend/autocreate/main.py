@@ -1,13 +1,9 @@
-# main.py
+import os
 from flask import Flask
 from flask_cors import CORS
 
 app = Flask(__name__)
 CORS(app, origins=["*"])
-
-# --------------------------------------------------
-# Register AutoCreate modules
-# --------------------------------------------------
 
 from autocreate.api.AutoCreate.audience_step import audience_bp
 from autocreate.api.AutoCreate.budget_testing import budget_testing_bp
@@ -21,27 +17,14 @@ app.register_blueprint(campaign_goal_bp)
 app.register_blueprint(copy_messaging_bp)
 app.register_blueprint(creative_assets_bp)
 
-# --------------------------------------------------
-# Root & Health
-# --------------------------------------------------
-
 @app.route("/")
 def root():
-    return {
-        "service": "AutoCreate API",
-        "modules": [
-            "audience",
-            "budget-testing",
-            "campaign-goal",
-            "copy-messaging",
-            "creative-assets"
-        ]
-    }, 200
-
+    return {"service": "AutoCreate", "status": "running"}
 
 @app.route("/health")
 def health():
-    return {
-        "status": "healthy",
-        "service": "autocreate"
-    }, 200
+    return {"status": "healthy"}, 200
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5001))
+    app.run(host="0.0.0.0", port=port)
