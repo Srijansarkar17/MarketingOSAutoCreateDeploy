@@ -1,53 +1,9 @@
-# Web Frameworks
-fastapi
-uvicorn
-flask
+Flask
 flask-cors
-flask-jwt-extended
-
-# Environment & Config
 python-dotenv
-pydantic
-pydantic-settings
-
-# Database
-sqlalchemy
-psycopg2-binary
+gunicorn
 supabase
-
-# Authentication
 PyJWT
-
-# HTTP & Utilities
 requests
-tqdm
-schedule
-
-# AI / LLM
 groq
-whisper
-whisper-openai
-
-# ML / CV
-numpy
-scikit-learn
-pillow
-opencv-python
-face-recognition
-
-# Video / Audio Processing
-moviepy
-imageio-ffmpeg
-soundfile
-
-# Scene Detection
-scenedetect
-
-# OCR
-pytesseract
-
-# Browser Automation
-playwright
-
-# Misc
-python-toon
+runwayml
